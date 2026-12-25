@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="DTK — Discturnkey. 实现你的梦想。留住你的回忆。传承你的世界。 Dream it. Treasure it. Keep it." />
+    <link rel="icon" href="data:," />
+    <title>DTK — Discturnkey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #0a0a0c;
+        --bg-soft: #101013;
+        --ink: #ece7dd;
+        --ink-dim: #a8a29a;
+        --ink-faint: #6f6b64;
+        --gold: #c6a15b;
+        --gold-dim: #9a7d46;
+        --line: rgba(236, 231, 221, 0.12);
+        --line-soft: rgba(236, 231, 221, 0.07);
+        --serif-en: "EB Garamond", "Times New Roman", Georgia, serif;
+        --serif-zh: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--serif-zh);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      ::selection { background: var(--gold); color: #0a0a0c; }
+
+      a { color: inherit; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4.5rem 1.5rem 3.5rem;
+        position: relative;
+      }
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        height: 56px;
+        background: linear-gradient(to bottom, transparent, var(--gold-dim));
+      }
+      .hero::before { top: 0; }
+      .hero::after {
+        bottom: 0;
+        background: linear-gradient(to top, transparent, var(--gold-dim));
+      }
+
+      .brand {
+        font-family: var(--serif-en);
+        font-weight: 500;
+        font-size: clamp(5.5rem, 19vw, 12.5rem);
+        line-height: 0.95;
+        letter-spacing: 0.14em;
+        margin: 0 0 0 0.14em; /* optically recenter tracked text */
+        color: var(--ink);
+      }
+      .brand-full {
+        font-family: var(--serif-en);
+        font-size: clamp(0.72rem, 2.2vw, 0.95rem);
+        font-weight: 500;
+        letter-spacing: 0.62em;
+        margin: 1.4rem 0 0 0.62em;
+        color: var(--ink-dim);
+        text-transform: uppercase;
+      }
+
+      .rule {
+        width: 44px;
+        height: 1px;
+        background: var(--gold);
+        margin: 3rem auto 2.6rem;
+        border: 0;
+      }
+
+      .slogan-zh {
+        font-family: var(--serif-zh);
+        font-weight: 600;
+        font-size: clamp(1.45rem, 4.6vw, 2.5rem);
+        line-height: 1.6;
+        letter-spacing: 0.06em;
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .slogan-en {
+        font-family: var(--serif-en);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(1.3rem, 3.8vw, 2.1rem);
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        margin: 1.1rem 0 0;
+        color: var(--gold);
+        text-wrap: balance;
+      }
+
+      .domain {
+        margin-top: 3.2rem;
+        font-family: var(--serif-en);
+        font-size: 0.95rem;
+        letter-spacing: 0.28em;
+        color: var(--ink-faint);
+        text-transform: lowercase;
+      }
+
+      /* ---------- Pillars ---------- */
+      .pillars-wrap {
+        border-top: 1px solid var(--line-soft);
+        background: var(--bg-soft);
+      }
+      .pillars {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pillar {
+        padding: 4.5rem 2.25rem 4.75rem;
+        text-align: center;
+        position: relative;
+      }
+      .pillar + .pillar { border-left: 1px solid var(--line-soft); }
+
+      .pillar-letter {
+        font-family: var(--serif-en);
+        font-size: clamp(3.6rem, 7vw, 5rem);
+        font-weight: 500;
+        line-height: 1;
+        color: var(--gold);
+        margin: 0;
+      }
+      .pillar-word {
+        font-family: var(--serif-en);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.5em;
+        margin: 1.15rem 0 0 0.5em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .pillar-rule {
+        width: 26px;
+        height: 1px;
+        background: var(--line);
+        margin: 1.6rem auto;
+        border: 0;
+      }
+      .pillar-zh {
+        font-family: var(--serif-zh);
+        font-weight: 600;
+        font-size: clamp(1.3rem, 2.6vw, 1.55rem);
+        letter-spacing: 0.05em;
+        line-height: 1.5;
+        margin: 0;
+        color: var(--ink);
+      }
+      .pillar-en {
+        font-family: var(--serif-en);
+        font-style: italic;
+        font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+        line-height: 1.45;
+        margin: 0.7rem 0 0;
+        color: var(--ink-dim);
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        border-top: 1px solid var(--line-soft);
+        padding: 2.4rem 1.5rem 2.6rem;
+        text-align: center;
+      }
+      .footer-line {
+        font-family: var(--serif-en);
+        font-size: 0.92rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-faint);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem 0.7rem;
+        margin: 0;
+      }
+      .footer-line .sep { color: var(--gold-dim); }
+      .footer-line a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0.25rem 0.15rem;
+        color: var(--ink-dim);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+      .footer-line a:hover, .footer-line a:focus-visible {
+        color: var(--gold);
+        border-bottom-color: var(--gold-dim);
+        outline: none;
+      }
+
+      /* ---------- Reveal ---------- */
+      .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.9s ease, transform 0.9s ease; }
+      .reveal.is-in { opacity: 1; transform: none; }
+      .reveal.d1 { transition-delay: 0.08s; }
+      .reveal.d2 { transition-delay: 0.16s; }
+      .reveal.d3 { transition-delay: 0.24s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+      }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 720px) {
+        .hero { padding: 3.5rem 1.25rem 3rem; }
+        .rule { margin: 2.4rem auto 2.1rem; }
+        .domain { margin-top: 2.6rem; }
+        .pillars { grid-template-columns: 1fr; }
+        .pillar { padding: 3.25rem 1.5rem 3.5rem; }
+        .pillar + .pillar { border-left: 0; border-top: 1px solid var(--line-soft); }
+        .footer-line { font-size: 0.88rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-label="DTK">
+        <h1 class="brand reveal is-in">DTK</h1>
+        <p class="brand-full reveal is-in d1">Discturnkey</p>
+        <hr class="rule reveal is-in d2" />
+        <p class="slogan-zh reveal is-in d2" lang="zh-CN">实现你的梦想。留住你的回忆。传承你的世界。</p>
+        <p class="slogan-en reveal is-in d3" lang="en">Dream it. Treasure it. Keep it.</p>
+        <p class="domain reveal is-in d3">dtk.world</p>
+      </section>
+
+      <section class="pillars-wrap" aria-label="DTK — Dream, Treasure, Keep">
+        <div class="pillars">
+          <article class="pillar">
+            <p class="pillar-letter" lang="en">D</p>
+            <p class="pillar-word" lang="en">Dream</p>
+            <hr class="pillar-rule" />
+            <p class="pillar-zh" lang="zh-CN">实现你的梦想</p>
+            <p class="pillar-en" lang="en">Realize your dreams.</p>
+          </article>
+
+          <article class="pillar">
+            <p class="pillar-letter" lang="en">T</p>
+            <p class="pillar-word" lang="en">Treasure</p>
+            <hr class="pillar-rule" />
+            <p class="pillar-zh" lang="zh-CN">留住你的回忆</p>
+            <p class="pillar-en" lang="en">Treasure your memories.</p>
+          </article>
+
+          <article class="pillar">
+            <p class="pillar-letter" lang="en">K</p>
+            <p class="pillar-word" lang="en">Keep</p>
+            <hr class="pillar-rule" />
+            <p class="pillar-zh" lang="zh-CN">传承你的世界</p>
+            <p class="pillar-en" lang="en">Keep your world, pass it on.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-line">
+        <span>© 2026 Discturnkey (DTK)</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>dtk.world</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="mailto:info@dtk.world">info@dtk.world</a>
+      </p>
+    </footer>
+
+  </body>
+</html>
